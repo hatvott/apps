@@ -1,0 +1,32 @@
+{
+  "site": {
+    "name": "VHS Apps",
+    "baseUrl": "https://hatvott.github.io/apps/",
+    "gaId": "",
+    "tagline": "Smart, private, free apps for your phone."
+  },
+  "apps": [
+    {
+      "slug": "ecleanup",
+      "name": "eCleanup AI",
+      "category": "Photo Cleaner",
+      "tagline": "Free up storage in one tap. AI finds duplicate, blurry & junk photos 100% on your phone.",
+      "description": "eCleanup AI scans your gallery on-device, groups duplicates, similar shots, blurry photos, screenshots, large videos and system junk, keeps the best shot, and lets you delete the rest in seconds. Your photos never leave your phone.",
+      "price": "FREE",
+      "priceNote": "Free to download. Optional one-time upgrade to remove ads.",
+      "accent": "#22d3ee",
+      "accent2": "#7c3aed",
+      "icon": "assets/ecleanup/icon.png",
+      "screenshots": [],
+      "features": [
+        ["100% on-device AI", "Photos never leave your phone. Works offline."],
+        ["Keeps the BEST shot", "Auto-picks the sharpest photo in every group."],
+        ["Swipe to clean", "Swipe left to delete, right to keep."],
+        ["Safe by default", "30-day Trash. Nothing lost by accident."]
+      ],
+      "steps": ["Scan", "Review", "Delete"],
+      "android": "com.dkgroup.aiphotocleaner",
+      "ios": ""
+    }
+  ]
+}
