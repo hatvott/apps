@@ -1,4 +1,4 @@
-// Usage: node build.mjs   -> regenerates index.html, <slug>/index.html, get/<slug>/index.html, sitemap.xml from apps.json
+// Usage: node build.mjs   -> regenerates index.html, <slug>/index.html, ios-waitlist/index.html, sitemap.xml (smart links are served by get.php + .htaccess) from apps.json
 import fs from 'node:fs'; import path from 'node:path';
 const cfg = JSON.parse(fs.readFileSync('apps.json', 'utf8'));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -44,14 +44,17 @@ ${btns(a, '../')}<p class="note">${esc(a.priceNote)}</p><p id="iosnote" class="n
 <p class="desc">${esc(a.description)}</p>
 <footer>© VHS · <a href="https://hatvott.github.io/privacy-app/privacy-policy.html">Privacy</a></footer></main>
 <script src="../assets/go.js"></script></body></html>`);
-  // smart link
-  w(`get/${a.slug}/index.html`, `${head(`Get ${a.name}`, a.tagline, '../../', `<meta name="robots" content="noindex">` + ga)}
-<body style="--a:${a.accent};--b:${a.accent2}"><main class="wrap app center"><img class="icon big" src="../../${a.icon}" alt="">
-<h1>Opening ${esc(a.name)}…</h1><p class="note">If nothing happens, choose your store:</p>${btns(a, '../../')}
-<p><a data-page href="../../${a.slug}/">Open app page</a></p></main>
-<script>window.APP=${JSON.stringify(data(a))};</script><script src="../../assets/go.js"></script></body></html>`);
 }
+
+// iOS waitlist
+const wlApps = cfg.apps.map(a => `<div class="card" style="--a:${a.accent};--b:${a.accent2}"><img class="icon" src="../${a.icon}" alt="${esc(a.name)} icon"><h2>${esc(a.name)}</h2><p>${esc(a.tagline)}</p>
+<a class="store play" data-store="android" href="https://play.google.com/store/apps/details?id=${a.android}">Get it on <b>Google Play — FREE</b></a></div>`).join('');
+w('ios-waitlist/index.html', `${head('Coming soon on iPhone — ' + cfg.site.name, 'Our apps are coming to iPhone soon. Free on Android today.', '../', `<meta name="robots" content="noindex">` + ga)}
+<body><main class="wrap"><nav><a href="../">← All apps</a></nav><header class="hero"><div class="badge">COMING SOON ON IPHONE</div>
+<h1>iPhone version <span>coming soon</span></h1><p>We are bringing our apps to the App Store. Have an Android phone? They are <b>FREE</b> there today.</p></header>
+<section class="grid">${wlApps}</section>
+<footer>© VHS · <a href="https://hatvott.github.io/privacy-app/privacy-policy.html">Privacy</a></footer></main><script src="../assets/go.js"></script></body></html>`);
 const base = cfg.site.baseUrl;
 w('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${base}</loc></url>${cfg.apps.map(a => `<url><loc>${base}${a.slug}/</loc></url>`).join('')}</urlset>`);
-w('robots.txt', `User-agent: *\nDisallow: /apps/get/\nSitemap: ${base}sitemap.xml\n`);
+w('robots.txt', `User-agent: *\nDisallow: /apps/get/\nDisallow: /apps/ios-waitlist/\nSitemap: ${base}sitemap.xml\n`);
 console.log('built', cfg.apps.length, 'app(s)');

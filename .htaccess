@@ -1,0 +1,8 @@
+# Smart links: /apps/get/<slug>[/]  -> get.php (UA-based 302 to Play / App Store / landing)
+Options -Indexes
+DirectoryIndex index.html
+RewriteEngine On
+RewriteRule ^get/([a-z0-9-]+)/?$ get.php?slug=$1 [L,QSA]
+<FilesMatch "^(apps\.json|build\.mjs|README\.md)$">
+  Require all denied
+</FilesMatch>

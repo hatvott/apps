@@ -1,3 +1,4 @@
 User-agent: *
 Disallow: /apps/get/
+Disallow: /apps/ios-waitlist/
 Sitemap: https://viethancomposite.com/apps/sitemap.xml
