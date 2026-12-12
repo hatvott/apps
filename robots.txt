@@ -1,3 +1,3 @@
 User-agent: *
 Disallow: /apps/get/
-Sitemap: https://hatvott.github.io/apps/sitemap.xml
+Sitemap: https://viethancomposite.com/apps/sitemap.xml
